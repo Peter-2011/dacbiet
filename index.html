@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gửi bạn...</title>
+<style>
+  body {
+    margin: 0; min-height: 100vh; display: flex;
+    align-items: center; justify-content: center;
+    background: #fff5f8; font-family: "Segoe UI", Arial, sans-serif;
+    overflow: hidden;
+  }
+  .card {
+    position: relative; z-index: 1;
+    max-width: 520px; margin: 24px; padding: 36px 28px;
+    background: #fff; border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(214, 51, 108, .15);
+    text-align: center; line-height: 1.7; color: #3d2b33;
+  }
+  h1 { font-size: 22px; color: #d6336c; margin: 0 0 18px; }
+  p  { margin: 0 0 14px; font-size: 16px; }
+  .question { font-weight: 600; margin-top: 24px; }
+  .buttons { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
+  button {
+    font: inherit; padding: 12px 32px; border-radius: 999px;
+    border: none; cursor: pointer; transition: .2s;
+  }
+  #btn-yes {
+    background: #d6336c; color: #fff; font-weight: 600;
+  }
+  #btn-yes:hover { background: #b02a5b; transform: translateY(-2px); }
+  #btn-no {
+    background: #f1f3f5; color: #495057; font-weight: 500;
+  }
+  #btn-no:hover { background: #e9ecef; transform: translateY(-2px); }
+  #result { margin-top: 20px; font-weight: 600; color: #c2255c; min-height: 24px; }
+
+  /* Hiệu ứng tim bay */
+  .hearts-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden;
+  }
+  .heart {
+    position: absolute; bottom: -32px;
+    color: #e64980; opacity: 0;
+    animation: floatUp var(--dur, 3.6s) ease-out forwards;
+    filter: drop-shadow(0 4px 10px rgba(214, 51, 108, .2));
+  }
+  @keyframes floatUp {
+    0% {
+      transform: translate(0, 0) scale(0.75) rotate(0deg);
+      opacity: 0;
+    }
+    15% { opacity: 0.9; }
+    50% {
+      transform: translate(var(--drift, 24px), -48vh) scale(1.05) rotate(12deg);
+      opacity: 0.85;
+    }
+    100% {
+      transform: translate(calc(var(--drift, 24px) * -0.4), -108vh) scale(0.9) rotate(-10deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="hearts-layer" id="hearts-layer"></div>
+
+  <div class="card">
+    <h1>Gửi bạn, người tớ thương 💌</h1>
+
+    <p>Có những điều tớ chưa dám nói, chỉ dám giữ trong lòng.</p>
+    <p>Lúc đầu mới quen, tớ chỉ nghĩ sẽ có thêm một người bạn mới, không ngờ bạn lại mang đến cho tớ nhiều cảm xúc đến thế.</p>
+    <p>Với tớ, bạn vừa đáng yêu, dễ thương lại rất xinh đẹp — và trong tim tớ, bạn là người đặc biệt nhất. Dù có khoảng thời gian mình không nói chuyện, tớ vẫn chẳng thể nào quên được.</p>
+
+    <p class="question">Vậy... cậu có muốn làm quen lại với tớ không?</p>
+
+    <div class="buttons">
+      <button id="btn-yes">Có</button>
+      <button id="btn-no">Không</button>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+<script>
+  const heartsLayer = document.getElementById('hearts-layer');
+  const heartIcons = ['❤', '💕', '💖', '💗', '🩷'];
+  const resultEl = document.getElementById('result');
+  const btnYes = document.getElementById('btn-yes');
+  const btnNo = document.getElementById('btn-no');
+
+  function spawnHearts(count = 22) {
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        const heart = document.createElement('span');
+        heart.className = 'heart';
+        heart.textContent = heartIcons[i % heartIcons.length];
+        heart.style.left = (Math.random() * 92 + 4) + '%';
+        heart.style.fontSize = (Math.random() * 14 + 18) + 'px';
+        heart.style.setProperty('--dur', (Math.random() * 1.8 + 2.8).toFixed(2) + 's');
+        heart.style.setProperty('--drift', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
+        heartsLayer.appendChild(heart);
+        heart.addEventListener('animationend', () => heart.remove());
+      }, i * 110);
+    }
+  }
+
+  btnYes.addEventListener('click', function () {
+    resultEl.style.color = '#c2255c';
+    resultEl.textContent = 'Không ngờ cậu chịu bấm Có luôn á... Cảm ơn cậu nhiều lắm 💕';
+    btnYes.textContent = 'Vui quá luôn ❤';
+    spawnHearts(24);
+  });
+
+  btnNo.addEventListener('click', function () {
+    resultEl.style.color = '#6c757d';
+    resultEl.textContent = 'Không sao cả, cảm ơn cậu đã đọc hết nhé. Tớ vẫn tôn trọng quyết định của cậu.';
+    btnNo.textContent = 'Đã ghi nhận';
+  });
+</script>
+</body>
+</html>
